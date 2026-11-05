@@ -87,6 +87,12 @@ class HMMscanError(Exception):
         super(HMMscanError, self).__init__(message)
 
 ## Utility functions ##
+
+def _str(x):
+    """pyhmmer < 0.11 returns bytes for names and accessions, newer versions return str."""
+    return x.decode() if isinstance(x, bytes) else x
+
+
 def read_fasta(filename):
     """
     Read a sequence file and parse as description, string 
@@ -334,7 +340,7 @@ def _parse_hmmer_query(hsps, seq_len, hmmer_species=None):
             hit_correct_species = []
             for hsp in hsps:
                 for species in hmmer_species:
-                    hit_id = hsp.alignment.hmm_name.decode()
+                    hit_id = _str(hsp.alignment.hmm_name)
                     if hit_id.startswith(species):
                         hit_correct_species.append(hsp)
 
@@ -353,7 +359,7 @@ def _parse_hmmer_query(hsps, seq_len, hmmer_species=None):
                     new = False
                     break
             ali = hsp.alignment
-            hit_table.append( [ ali.hmm_name.decode(), ali.hmm_accession.decode(), hsp.i_evalue, hsp.score, hsp.bias, ali.target_from-1, ali.target_to] )
+            hit_table.append( [ _str(ali.hmm_name), _str(ali.hmm_accession), hsp.i_evalue, hsp.score, hsp.bias, ali.target_from-1, ali.target_to] )
             if new: # It is a new domain and this is the best hit. Add it for further processing.
                 domains.append( hsp )
                 top_descriptions.append(  dict( list(zip(hit_table[0], hit_table[-1])) ) ) # Add the last added to the descriptions list.
@@ -389,7 +395,7 @@ def _hmm_alignment_to_states(hsp, n, seq_length, order):
     _seq_end = ali.target_to
 
     # Extract the full length of the HMM hit
-    species, ctype = ali.hmm_name.decode().split('_')
+    species, ctype = _str(ali.hmm_name).split('_')
     _hmm_length = get_hmm_length( species, ctype )
 
     hmm_seq = ali.hmm_sequence.upper()
@@ -505,7 +511,7 @@ def _find_pyhmmer_hsps(sequence_list, hmms, ncpu=None, bit_score_threshold=80):
         for hit in hmm_hits:
             for hsp in hit.domains:
                 if hsp.score >= bit_score_threshold:
-                    hsps_batch[int(hit.accession.decode())].append(hsp)
+                    hsps_batch[int(_str(hit.accession))].append(hsp)
 
     return hsps_batch
 

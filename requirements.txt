@@ -1,1 +1,1 @@
-pyhmmer
+pyhmmer>=0.10.15,<0.13
