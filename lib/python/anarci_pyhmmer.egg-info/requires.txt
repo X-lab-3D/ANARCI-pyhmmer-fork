@@ -1,4 +1,0 @@
-pyhmmer<0.13,>=0.10.15
-
-[test]
-pytest

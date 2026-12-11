@@ -1,4 +1,4 @@
-from anarci import number
+from anarci_pyhmmer import number
 
 
 def test_imgt_heavy():

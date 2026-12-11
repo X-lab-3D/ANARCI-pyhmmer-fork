@@ -1,5 +1,5 @@
 import pytest
-from anarci import run_pyhmmer
+from anarci_pyhmmer import run_pyhmmer
 
 
 def test_run_pyhmmer():

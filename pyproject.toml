@@ -12,6 +12,7 @@ license = {text = "BSD-3-Clause"}
 authors = [
     {name = "James Dunbar"}, {name = "Charlotte Deane"},
     {name = "Oxford Protein Informatics Group (OPIG)", email = "opig@stats.ox.ac.uk"},
+    {name = "David Prihoda"},
 ]
 maintainers = [{name = "X-lab-3D"}]
 classifiers = [
@@ -30,10 +31,11 @@ Homepage = "https://github.com/X-lab-3D/ANARCI-pyhmmer-fork"
 test = ["pytest"]
 
 [tool.setuptools]
-packages = ["anarci", "anarci.dat", "anarci.dat.HMMs"]
+license-files = ["LICENCE", "LICENCE_MUSCLE"]
+packages = ["anarci_pyhmmer", "anarci_pyhmmer.dat", "anarci_pyhmmer.dat.HMMs"]
 package-dir = {"" = "lib/python"}
-script-files = ["bin/ANARCI"]
+script-files = ["bin/ANARCI-pyhmmer"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-"anarci.dat.HMMs" = ["ALL.hmm", "ALL.hmm.h3f", "ALL.hmm.h3i", "ALL.hmm.h3m", "ALL.hmm.h3p"]
+"anarci_pyhmmer.dat.HMMs" = ["ALL.hmm", "ALL.hmm.h3f", "ALL.hmm.h3i", "ALL.hmm.h3m", "ALL.hmm.h3p"]
